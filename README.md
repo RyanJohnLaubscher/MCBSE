@@ -53,7 +53,7 @@ breakdown of what is implemented, what is heuristic, and what is a placeholder.
 
 ```bash
 git clone https://github.com/RyanJohnLaubscher/MCBSE.git
-cd mcbse
+cd MCBSE
 pip install -e .
 ```
 
@@ -113,9 +113,9 @@ keeps working.
 ## Repository layout
 
 ```
-mcbse/
+MCBSE/
 ├── mcbse/
-│   ├── engine.py              # CognitiveEngine — pipeline + cross-channel modulation
+│   ├── engine.py              # CognitiveEngine - pipeline + cross-channel modulation
 │   ├── channels/
 │   │   ├── l1_core.py         # 4-channel affect layer (heuristic)
 │   │   ├── l2_specialist.py   # 5 specialist channels (heuristic)

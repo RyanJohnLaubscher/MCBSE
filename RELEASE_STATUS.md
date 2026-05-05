@@ -154,7 +154,7 @@ Run on a clean clone:
 
 ```bash
 git clone https://github.com/RyanJohnLaubscher/MCBSE.git
-cd mcbse
+cd MCBSE
 pip install -e .
 python -m pytest tests/                     # 14 passed
 python -c "from mcbse import CognitiveEngine; \

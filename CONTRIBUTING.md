@@ -50,7 +50,7 @@ Enhancement suggestions are welcome! Please open an issue with:
 ```bash
 # Clone your fork
 git clone https://github.com/RyanJohnLaubscher/MCBSE.git
-cd mcbse
+cd MCBSE
 
 # Create virtual environment
 python -m venv venv
@@ -66,7 +66,7 @@ pytest tests/ -v
 ## Project Structure
 
 ```
-mcbse/
+MCBSE/
 ├── mcbse/              # Core package
 │   ├── channels/       # L1, L2, L3 channel implementations
 │   ├── retrieval/      # Semantic matching systems

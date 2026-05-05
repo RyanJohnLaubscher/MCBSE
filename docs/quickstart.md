@@ -12,7 +12,7 @@ A small Python reference implementation. Five-minute tour.
 
 ```bash
 git clone https://github.com/RyanJohnLaubscher/MCBSE.git
-cd mcbse
+cd MCBSE
 pip install -e .
 ```
 
