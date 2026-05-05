@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcbse"
+version = "0.1.0"
+authors = [
+    {name = "Ryan John Laubscher", email = "ryanmusic@mac.com"}
+]
+description = "MCBSE reference implementation (research scaffold) — Python sketch of the channel-hierarchy architecture in UK Patent Application 2604079.0."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["cognitive-architecture", "research-scaffold", "reference-implementation", "biosemiotics"]
+dependencies = [
+    "numpy>=1.21.0",
+    "opencv-python>=4.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=22.0",
+    "flake8>=5.0",
+    "mypy>=0.990",
+]
+viz = [
+    "matplotlib>=3.5.0",
+    "networkx>=2.8.0",
+]
+server = [
+    "fastapi>=0.95.0",
+    "uvicorn>=0.21.0",
+    "pydantic>=2.0.0",
+]
+all = [
+    "mcbse[dev,viz,server]"
+]
+
+[project.urls]
+Homepage      = "https://github.com/RyanJohnLaubscher/MCBSE"
+Repository    = "https://github.com/RyanJohnLaubscher/MCBSE"
+"Bug Tracker" = "https://github.com/RyanJohnLaubscher/MCBSE/issues"
+Paper         = "https://zenodo.org/records/20037819"
+
+[project.scripts]
+mcbse        = "mcbse.cli:main"
+# mcbse-server requires the [server] extra (fastapi + uvicorn).
+mcbse-server = "mcbse.server:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["mcbse*"]
+exclude = ["tests*", "examples*", "archive*"]
+
+[tool.black]
+line-length     = 100
+target-version  = ['py39', 'py310', 'py311']
+include         = '\.pyi?$'
+
+# Default pytest invocation is plain `pytest tests/`. Coverage flags are
+# opt-in via `pytest tests/ --cov=mcbse --cov-report=term-missing` (or via
+# the dev extras which install pytest-cov).
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths  = ["tests"]
+
+[tool.mypy]
+python_version       = "3.11"
+warn_return_any      = true
+warn_unused_configs  = true
+disallow_untyped_defs = true
+
+[tool.coverage.run]
+source = ["mcbse"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
